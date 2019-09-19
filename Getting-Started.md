@@ -1,6 +1,4 @@
-# Getting Starterd
-
-## Installation
+## Configuration
 
 Before you can make a call to any of the APIs, you need to subscribe to the Nedbank Authorisation API.
 
