@@ -1,4 +1,4 @@
-[Official Documentation](https://apim.nedbank.co.za/static/docs/payments-oauth)
+[Official Nedbank Documentation](https://apim.nedbank.co.za/static/docs/payments-oauth)
 
 ## 1) Request token (light)
 
