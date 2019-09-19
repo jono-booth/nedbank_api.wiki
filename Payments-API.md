@@ -9,8 +9,8 @@ Using your client ID and client secret (which you obtained when you created an a
 Please note that in order to use this API, you will have to be subscribed to both the Nedbank Authorisation API and this API.
 
 ```ruby
-$ token = NedbankApi::AuthenticationsApi.request_token_light
-$ token.authenticated?
+token = NedbankApi::AuthenticationsApi.request_token_light
+token.authenticated?
 # true
 ```
 
@@ -20,7 +20,7 @@ Using the Payment intent access token you received in the previous call, proceed
 
 
 ```ruby
-$ payment_batch = {
+payment_batch = {
     "Data": {
       "Initiation": {
         ...
@@ -28,16 +28,16 @@ $ payment_batch = {
     }
   }
 
-$ payment = NedbankApi::PaymentsApi.create_intent(request_body: payment_batch)
+payment = NedbankApi::PaymentsApi.create_intent(request_body: payment_batch)
 ```
 
 Now the entire response object is available to like so
 ```ruby
-$ p payment.Data.PaymentId
+p payment.Data.PaymentId
 # "456c1abe-9568-4335-a914-73bd1df0085f"
-$ p payment.Data.Initiation.InstructedAmount.Amount
+p payment.Data.Initiation.InstructedAmount.Amount
 # "55.60"
-$ p payment.Data.Initiation.InstructedAmount.Currency
+p payment.Data.Initiation.InstructedAmount.Currency
 # "ZAR"
 ```
 
@@ -46,12 +46,12 @@ $ p payment.Data.Initiation.InstructedAmount.Currency
 To make use of the Payment ID you received in the previous call, add it to the user parameter values found below in the authorization URL to retrieve an access code that you will use to get a heavy/submission token. Make use of the url and values found below.
 
 ```ruby
-$ authorisation_url = NedbankApi::AuthenticationsApi.authorise_url(
+authorisation_url = NedbankApi::AuthenticationsApi.authorise_url(
     intentid: payment.Data.PaymentId,
     state: [CALLBACK IDENTIFIER],
     redirect_uri: 'https://yourapp.co.za/handle/auth/'
   )
-$ p authorisation_url
+p authorisation_url
 # ""https://api.nedbank.co.za/apimarket/sandbox/nboauth/oauth20/authorize?response_type=code&scope=payment...
 ```
 
@@ -60,8 +60,8 @@ $ p authorisation_url
 Using the code returned with the redirect URI, you must call this endpoint to get an access token for the payment submission call.
 
 ```ruby
-$ token = NedbankApi::AuthenticationsApi.request_token_heavy(request_body: { code: params[:code] })
-$ p token.access_token
+token = NedbankApi::AuthenticationsApi.request_token_heavy(request_body: { code: params[:code] })
+p token.access_token
 # "TEMPACCESSTOKEN"
 ```
 
@@ -79,17 +79,17 @@ payment_batch = {
   }
 }
 
-$ payment_submission = NedbankApi::PaymentsApi.submit_payment(request_body: payment_batch)
-$ p payment_submission.PaymentSubmissionId
+payment_submission = NedbankApi::PaymentsApi.submit_payment(request_body: payment_batch)
+p payment_submission.PaymentSubmissionId
 # p "62820068622336"
-$ payment_submission.Status
+payment_submission.Status
 # "AcceptedSettlementInProcess"
 ```
 
 ### 6) Get Payment Submission
 
 ```ruby
-$ payment_submission = NedbankApi::PaymentsApi.get_payment_submission(payment_submission_id: "1878194005213184")
-$ payment_submission.Status
+payment_submission = NedbankApi::PaymentsApi.get_payment_submission(payment_submission_id: "1878194005213184")
+payment_submission.Status
 # "AcceptedSettlementInProcess"
 ```
