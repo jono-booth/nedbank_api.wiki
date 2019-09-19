@@ -17,4 +17,4 @@ NedbankApi.configure do |config|
 end
 ```
 
-[3. Authorisations API](authorisations_api.md)
+[3. Authorisations API](https://github.com/jono-booth/nedbank_api/wiki/Authorisations-API)
