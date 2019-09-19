@@ -40,4 +40,4 @@ NedbankApi::PaymentsApi.submit_payment(request_body: payment_batch)
 
 ```
 
-**[2. Getting Started](Getting-Started.md)**
+**[2. Getting Started](https://github.com/jono-booth/nedbank_api/wiki/Getting-Started)**
