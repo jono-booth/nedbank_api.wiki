@@ -1,6 +1,6 @@
-**[1. Quickstart](Quickstart.md)**
+**[1. Quickstart](/wiki)**
 
-**[2. Getting Started](Getting-Started.md)**
+**[2. Getting Started](/wiki/Getting-Started)**
 
 **[3. Authorisations API](Authorisations-API.md)**
 
