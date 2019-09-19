@@ -24,3 +24,5 @@ $ p token.error
 $ p token.error_description
 #> 'Invalid Request'
 ```
+
+[4. Payments API](payments.md)

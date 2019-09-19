@@ -1,4 +1,6 @@
-[Official Nedbank Documentation](https://apim.nedbank.co.za/static/docs/payments-oauth)
+# Payments API
+
+[Official Documentation](https://apim.nedbank.co.za/static/docs/payments-oauth)
 
 ## 1) Request token (light)
 
@@ -58,10 +60,7 @@ $ p authorisation_url
 Using the code returned with the redirect URI, you must call this endpoint to get an access token for the payment submission call.
 
 ```ruby
-$ token = NedbankApi::AuthenticationsApi.request_token_heavy(
-    code: params[:code],
-    redirect_uri: 'https://yourapp.co.za/handle/auth/'
-  )
+$ token = NedbankApi::AuthenticationsApi.request_token_heavy(request_body: { code: params[:code] })
 $ p token.access_token
 # "TEMPACCESSTOKEN"
 ```

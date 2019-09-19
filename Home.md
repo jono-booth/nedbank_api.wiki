@@ -1,10 +1,10 @@
-# Quickstart Guide
+## Quickstart Guide
 
 This gem is modeled on the [Nedbank Market Place APIs](https://apim.nedbank.co.za/static/docs)
 
-This is the quick start guide, for more in depth docs see [Getting Started](Getting-Started.md)
+This is the quick and dirty guide for the tl;dr crew. For the RTFM guys see [Getting Started](Getting-Started.md)
 
-## Configuration
+### Configuration
 ```ruby
 # config/initializers/nedbank_api.rb
 
@@ -16,7 +16,7 @@ NedbankApi.configure do |config|
 end
 ```
 
-## Authorising a payment
+### Authorising a payment
 ```ruby
 # Request token
 NedbankApi::AuthorisationsApi.new.request_token_light
@@ -32,12 +32,14 @@ redirect_to NedbankApi::AuthenticationsApi.authorise_url(
   )
 ```
 
-## Submitting a payment
+### Submitting a payment
 ```ruby
 # Request token (heavy)
-NedbankApi::AuthenticationsApi.request_token_heavy(code: params[:code])
+NedbankApi::AuthenticationsApi.request_token_heavy(request_body: { code: params[:code] })
 
 # Submit the payment batch
 NedbankApi::PaymentsApi.submit_payment(request_body: payment_batch)
 
 ```
+
+**[2. Getting Started](Getting-Started.md)**

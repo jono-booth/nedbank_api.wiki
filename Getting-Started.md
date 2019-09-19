@@ -19,6 +19,4 @@ NedbankApi.configure do |config|
 end
 ```
 
-[Authorisations API](authorisations_api.md)
-
-[Payments API](payments.md)
+[3. Authorisations API](authorisations_api.md)
