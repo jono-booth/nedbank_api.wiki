@@ -1,13 +1,7 @@
-**[Quickstart](Quickstart.md)**
+**1. [Quickstart](Quickstart.md)**
 
-***
+**2. [Getting Started](Getting-Started.md)**
 
-**[Getting Started](Getting-Started.md)**
+**3. [Authorisations API](Authorisations-API.md)**
 
-***
-
-**[Authorisations API](Authorisations-API.md)**
-
-***
-
-**[Payments API](Payments-API.md)**
+**4. [Payments API](Payments-API.md)**
