@@ -1,6 +1,4 @@
-# Getting Starterd
-
-## Installation
+## Configuration
 
 Before you can make a call to any of the APIs, you need to subscribe to the Nedbank Authorisation API.
 
@@ -19,4 +17,4 @@ NedbankApi.configure do |config|
 end
 ```
 
-[3. Authorisations API](authorisations_api.md)
+[3. Authorisations API](https://github.com/jono-booth/nedbank_api/wiki/Authorisations-API)

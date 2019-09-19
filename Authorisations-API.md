@@ -26,4 +26,4 @@ p token.error_description
 # 'Invalid Request'
 ```
 
-[4. Payments API](payments.md)
+[4. Payments API](https://github.com/jono-booth/nedbank_api/wiki/Payments-API)
