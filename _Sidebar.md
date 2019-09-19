@@ -4,4 +4,4 @@
 
 **[3. Authorisations API](https://github.com/jono-booth/nedbank_api/wiki/Authorisations-API)**
 
-**[4. Payments API](https://github.com/jono-booth/nedbank_api/wiki/Payment-API)**
+**[4. Payments API](https://github.com/jono-booth/nedbank_api/wiki/Payments-API)**
