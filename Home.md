@@ -1,5 +1,3 @@
-## Quickstart Guide
-
 This gem is modeled on the [Nedbank Market Place APIs](https://apim.nedbank.co.za/static/docs)
 
 This is the quick and dirty guide for the tl;dr crew. For the RTFM guys see [Getting Started](Getting-Started.md)
