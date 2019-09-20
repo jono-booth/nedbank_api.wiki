@@ -1,5 +1,3 @@
-# Payments API
-
 [Official Documentation](https://apim.nedbank.co.za/static/docs/payments-oauth)
 
 ## 1) Request token (light)
@@ -18,7 +16,7 @@ token.authenticated?
 
 Using the Payment intent access token you received in the previous call, proceed to make a payment intent call to receive a Payment ID using the endpoint and values below.
 
-
+[payment_batch](https://github.com/jono-booth/nedbank_api/blob/master/spec/support/payment/post_intent_request.json)
 ```ruby
 payment_batch = {
     "Data": {
@@ -31,7 +29,7 @@ payment_batch = {
 payment = NedbankApi::PaymentsApi.create_intent(request_body: payment_batch)
 ```
 
-Now the entire response object is available to like so
+Now the entire response object is available to you.
 ```ruby
 p payment.Data.PaymentId
 # "456c1abe-9568-4335-a914-73bd1df0085f"
@@ -69,6 +67,8 @@ p token.access_token
 
 Using the access token from your previous call, you may proceed to make the call for submitting the payment.
 
+[payment_batch](https://github.com/jono-booth/nedbank_api/blob/master/spec/support/payment/post_payment_submission_request.json)
+
 ```ruby
 payment_batch = {
   "Data": {
@@ -80,8 +80,10 @@ payment_batch = {
 }
 
 payment_submission = NedbankApi::PaymentsApi.submit_payment(request_body: payment_batch)
+
 p payment_submission.PaymentSubmissionId
-# p "62820068622336"
+# "62820068622336"
+
 payment_submission.Status
 # "AcceptedSettlementInProcess"
 ```

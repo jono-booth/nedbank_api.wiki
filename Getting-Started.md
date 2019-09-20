@@ -13,7 +13,7 @@ NedbankApi.configure do |config|
   config.client_id = [PROVIDED_CLIENT_ID]
   config.client_secret = [PROVIDED_CLIENT_SECRET]
   config.oauth_redirect_url = [OAUTH REDIRECT URL]
-  config.api_endpoint = 'https://api.nedbank.co.za/apimarket/sandbox' # Default - optional
+  config.api_endpoint = 'https://api.nedbank.co.za/apimarket/sandbox' # Optional
 end
 ```
 
